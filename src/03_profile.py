@@ -17,10 +17,10 @@ print("\nMissing values per column:")
 print(df.isnull().sum())
 
 print(f"\nMissing values % per column: \n{(df.isnull().mean() * 100).round(1)}\n")
-print(f"Empty strings per column: \n{(df == "").sum()}\n")
-print(f"Zero values in population and area: \n{(df[["Population", "Area"]] == 0).sum()}\n")
+print(f"Empty strings per column: \n{(df == '').sum()}\n")
+print(f"Zero values in population and area: \n{(df[['Population', 'Area']] == 0).sum()}\n")
 
-print(f"Countries with no borders: \n{df[df["Borders"].isnull()][["Country", "Region"]]}\n")
+print(f"Countries with no borders: \n{df[df['Borders'].isnull()][['Country', 'Region']]}\n")
 
 print(f"Summary statistics: \n{df[['Population', 'Area', 'Number of Languages', 'Number of Currencies', 'Number of Borders', 'Gini']].describe().T.to_string(float_format='{:,.1f}'.format)}")
 
@@ -31,7 +31,7 @@ for col in ["Population", "Area"]:
 print("\nSkewness (0 = symmetric, > 0 = right-skewed, < 0 = left-skewed):")
 print(df[["Population", "Area"]].skew(), "\n")
 
-print(f"Countries per region: \n{df["Region"].value_counts()}\n")
+print(f"Countries per region: \n{df['Region'].value_counts()}\n")
 
 print(f"Countries per subregion: \n{df['Subregion'].value_counts()}\n")
 

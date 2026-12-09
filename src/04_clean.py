@@ -42,5 +42,5 @@ assert (df["Area"] > 0).all()
 assert df[["Borders", "Subregion", "Capital", "Currencies", "Languages"]].notnull().all().all()
 
 df.to_csv("data/clean/countries_clean.csv", index=False)
-print(f"Saved {len(df)} rows to {"data/clean/countries_clean.csv"}")
+print(f"Saved {len(df)} rows to data/clean/countries_clean.csv")
 print(f"Missing values left:\n{df.isnull().sum()[df.isnull().sum() > 0]}")

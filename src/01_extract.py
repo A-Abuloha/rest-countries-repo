@@ -30,7 +30,7 @@ def extract_data():
             
             print(f"Fetched {count} countries... (Total downloaded so far: {len(all_countries)})")
             
-            # Increase the offset by 25 to grab the next page on the next loop
+            # Increase the offset by the number of countries we just got
             offset += count
         else:
             print(f"Error fetching data. Status code: {response.status_code}")
