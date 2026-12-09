@@ -3,7 +3,8 @@ import json
 
 def extract_data():
     url = 'https://api.restcountries.com/countries/v5'
-    headers = {'Authorization': 'hi'}  # Replace with your actual API token
+    headers = {'Authorization': 'hi'}
+    # hi is just a placeholder for the actual API token
 
     all_countries = []
     offset = 0
