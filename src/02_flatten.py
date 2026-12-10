@@ -2,6 +2,13 @@ import numpy as np
 import pandas as pd
 import json
 
+## Columns kept (02_flatten.py)
+"""We kept 22 columns: 18 fields from the API that our analysis uses 
+(name, codes, region, location, population, area, languages, currencies, borders, status flags, Gini, flag)
+and 4 we created (Parent ISO3 and the counts of languages, currencies and borders).
+Fields like translations, timezones, car signs and postal codes were dropped
+because they are not used in the analysis."""
+
 with open("data/raw/rest_countries_data.json", encoding="utf-8") as file:
     raw_json = json.load(file)
 
