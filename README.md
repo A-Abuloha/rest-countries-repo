@@ -26,8 +26,8 @@ python src/06_visualize.py
 #### src/02_flatten.py
 --> Turns the nested JSON (languages, currencies, borders) into one table, one row per country.
 
-## Columns kept (02_flatten.py)
-We kept 22 columns: 18 fields from the API that our analysis uses (name, codes, region, location, population, area, languages, currencies, borders, status flags, Gini, flag) and 4 we created (Parent ISO3 and the counts of languages, currencies and borders). Fields like translations, timezones, car signs and postal codes were dropped because they are not used in the analysis.
+##### Columns kept
+- ##### We kept 22 columns: 18 fields from the API that our analysis uses (name, codes, region, location, population, area, languages, currencies, borders, status flags, Gini, flag) and 4 we created (Parent ISO3 and the counts of languages, currencies and borders). Fields like translations, timezones, car signs and postal codes were dropped because they are not used in the analysis.
 
 #### src/03_profile.py
 --> Checks data quality: missing values, data types, summary statistics, outliers and region counts.
