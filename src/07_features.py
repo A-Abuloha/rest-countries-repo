@@ -43,9 +43,19 @@ print(f"Multilingual completed, Number of Multilinguals: {df['Multilingual'].sum
 # 6. Shared Currency
 # True --> The currency is used by more than 1 country
 # False otherwise
-appearsMoreThanOnce = df["Currencies"].duplicated(keep=False)
-hasACurrency = df["Currencies"] != "No currency"
-df["Shared Currency"] = appearsMoreThanOnce & hasACurrency
+currencyCounts = {}
+for curr in df["Currencies"]:
+    for cur in curr.split(", "):
+        currencyCounts[cur] = currencyCounts.get(cur, 0) + 1
+
+sharedList = []
+for curr in df["Currencies"]:
+    shared = False
+    for cur in curr.split(", "):
+        if currencyCounts[cur] > 1 and cur != "No currency":
+            shared = True
+    sharedList.append(shared)
+df["Shared Currency"] = sharedList
 print(f"Shared currency completed, Number of countries with a shared currency: {df['Shared Currency'].sum()}\n")
 
 # 7. Size Category
