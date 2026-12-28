@@ -31,7 +31,7 @@ print("Normalized Population completed\n")
 # 4. Is Island
 # True --> Number of borders == 0
 # False --> Number of borders > 0 or simply otherwise 
-df["Is Island"] = df["Number of Borders"] == 0
+df["Is Island"] = (df["Number of Borders"] == 0) & (df["Country"] != "Antarctica")
 print(f"Is Island completed, Number of islands: {df['Is Island'].sum()}\n")
 
 # 5. Multilingual
