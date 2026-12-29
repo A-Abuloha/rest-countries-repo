@@ -59,3 +59,19 @@ else:
                 horizontal=True)
 
 # Model results
+st.subheader("Model results: predicting GDP per capita")
+predictions = pd.read_csv("data/model/countries_predictions.csv")
+modelScores = pd.read_csv("data/model/model_scores.csv")
+
+st.write("Scores on the test countries (log scale): RMSE 0.36 means predictions are off by about 2.3x, vs 3.8x for the average guess.")
+st.dataframe(modelScores.round(2))
+st.caption("Note: R² and RMSE are calculated on log-transformed GDP per capita, not raw USD.")
+
+knownCountries = predictions[(predictions["Type"] == "Known") & predictions["Region"].isin(regions)]
+st.write("Dots closer to the diagonal (where actual = predicted) are more accurate predictions.")
+st.scatter_chart(knownCountries,
+                x="GDP_per_capita",
+                y="Predicted GDP",
+                color="Region",
+                x_label="Actual GDP per capita (USD)",
+                y_label="Predicted GDP per capita (USD)")
