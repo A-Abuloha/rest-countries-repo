@@ -1,4 +1,4 @@
-# AI usage – Milestone 1
+# AI usage – Milestone 2
 
 | # | Tool | What it covered | Transcript |
 |---|---|---|---|
