@@ -29,8 +29,7 @@ if len(filtered) == 0:
 else:
     st.subheader("Countries")
     st.write(f"Showing {len(filtered)} of {len(df)} countries")
-    st.dataframe(filtered[["Country", "Region", "Population", "Area", "Population Density", "GDP_per_capita", "Size Category"]])
-
+    st.dataframe(filtered[["Country", "Region", "Population", "Area", "Population Density", "Normalized Population", "GDP_per_capita", "Total GDP", "Size Category", "Is Island", "Multilingual", "Shared Currency"]])
     # Map
     st.subheader("World map")
     st.map(filtered, latitude="Latitude", longitude="Longitude")
