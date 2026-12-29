@@ -6,7 +6,7 @@ A data pipeline for 254 countries and territories from the REST Countries API, e
 - Source 1: REST Countries API (v5), 254 countries and territories
 - Source 2: World Bank GDP per capita (current US$, 2023), joined by ISO3 code, 202 countries have it
 - Features: 7 engineered features, see `src/07_features.py`
-- Model: Linear Regression predicting GDP per capita, compared to a baseline that always predicts the average
+- Model: Linear Regression predicting GDP per capita (log scale), compared to a baseline that always guesses the average
 
 ## Setup
 ```
@@ -28,6 +28,7 @@ python src/08_model.py
 ```
 
 ## Run the dashboard
+Run it from the main folder after the pipeline:
 ```
 python -m streamlit run app.py
 ```
@@ -48,7 +49,7 @@ Then open http://localhost:8501
 - **05_enrich.py** --> Downloads GDP per capita from the World Bank and joins it to the countries by ISO code.
 - **06_visualize.py** --> Creates the 7 exploratory charts and saves them in the figures folder.
 - **07_features.py** --> Creates 7 new features: population density, total GDP, normalized population, is island, multilingual, shared currency and size category. (Milestone 2)
-- **08_model.py** --> Trains a Linear Regression model to predict GDP per capita and compares it to a baseline that always predicts the average, using MSE and MAE. (Milestone 2)
+- **08_model.py** --> Trains a Linear Regression model to predict GDP per capita (log scale) and compares it to a baseline that always guesses the average, using R² and RMSE. It also estimates GDP for places without World Bank data. (Milestone 2)
 
 ### data/
 - **raw/rest_countries_data.json** --> The untouched data exactly as it came from the REST Countries API.
@@ -57,8 +58,8 @@ Then open http://localhost:8501
 - **clean/countries_clean.csv** --> The cleaned dataset.
 - **clean/countries_enriched.csv** --> The cleaned dataset with GDP per capita added.
 - **features/countries_features.csv** --> The enriched dataset with the 7 new features added. (Milestone 2)
-- **features/predictions.csv** --> The model's predicted GDP per capita next to the actual value for each test country. (Milestone 2)
-- **features/model_scores.csv** --> The MSE and MAE of the model and the baseline. (Milestone 2)
+- **model/countries_predictions.csv** --> The full table plus the model's predicted GDP per capita for each country (Known = has real GDP, Estimated = predicted for places without GDP). (Milestone 2)
+- **model/model_scores.csv** --> R² and RMSE (log scale) of the model and the average-guess baseline on the test countries. (Milestone 2)
 
 ### figures/
 - **01_population_by_region.png to 07_gini_by_region.png** --> The 7 exploratory charts used in the Milestone 1 report.
@@ -69,4 +70,4 @@ Then open http://localhost:8501
 
 ### ai-logs/
 - **milestone1/index.md** --> AI chats, which tool and what it helped with.
-- **milestone2/index.md** --> AI chats for Milestone 2, which tool and what it helped with.
+- **milestone2/index.md** --> AI chats for Milestone 2.
